@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Juega triqui, descubre palabras y reta al robot en piedra, papel o tijera.">
 <title>AnnieGames · Juegos para peques</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&amp;display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <style type="text/tailwindcss">
 @theme {
+  --font-reading: "Andika", sans-serif;
   --color-ink: #262044;
   --color-cream: #fffaf1;
   --color-grape: #45268e;
@@ -48,10 +50,14 @@
   .cell.x { @apply bg-sky-card text-blue-900; }
   .cell.o { @apply bg-peach text-rose-900; }
   .cell.win { @apply bg-mint ring-2 ring-inset ring-emerald-700; }
-  .word { @apply my-3 flex justify-center gap-1; }
-  .word span { @apply w-[clamp(1.15rem,7vw,2.5rem)] border-b-3 border-violet-600 text-xl sm:text-3xl; }
-  .keys { @apply mx-auto mb-4 grid max-w-lg grid-cols-[repeat(auto-fit,minmax(44px,1fr))] gap-1.5; }
-  .keys button { @apply p-0 font-extrabold disabled:bg-violet-50 disabled:text-slate-600; }
+  .reading-game { @apply font-reading; }
+  .balloon-row { @apply mx-auto grid max-w-sm grid-cols-3 gap-2 sm:grid-cols-6; }
+  .balloon { @apply grid min-h-14 place-items-center rounded-2xl bg-sky-card text-4xl leading-none sm:min-h-16 sm:text-5xl; }
+  .balloon[data-lost="true"] { @apply bg-slate-100 text-slate-400; }
+  .word { @apply my-4 flex justify-center gap-1 sm:gap-2; }
+  .word span { @apply grid min-h-14 w-12 place-items-center rounded-t-xl border-b-4 border-violet-600 bg-violet-50 text-4xl leading-none font-bold sm:min-h-16 sm:w-14 sm:text-5xl; }
+  .keys { @apply mx-auto mb-4 grid max-w-xl grid-cols-[repeat(auto-fit,minmax(48px,1fr))] gap-1.5; }
+  .keys button { @apply min-h-14 p-0 text-3xl leading-none font-bold disabled:bg-violet-50 disabled:text-slate-600 sm:min-h-16 sm:text-4xl; }
   .moves { @apply grid grid-cols-3 gap-2; }
   .moves button { @apply px-1; }
   .moves span { @apply block text-3xl sm:text-5xl; }

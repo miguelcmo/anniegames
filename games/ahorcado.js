@@ -10,8 +10,11 @@ const words = [
 
 export function ahorcado({ app, openGame }) {
   openGame("Mira la pista y toca las letras.", `
-    <p id="clue"></p>
-    <p id="balloons"></p>
+    <p id="clue" class="text-xl"></p>
+    <div class="balloon-row" aria-hidden="true">
+      ${Array.from({ length: 6 }, () => '<span class="balloon">🎈</span>').join("")}
+    </div>
+    <p id="balloons" class="font-bold"></p>
     <div class="word" role="group"></div>
     <p class="status" role="status"></p>
     <div class="keys" role="group" aria-label="Letras">
@@ -19,6 +22,8 @@ export function ahorcado({ app, openGame }) {
     </div>
     <button type="button" id="again" class="primary">Otra palabra</button>`);
 
+  app.querySelector(".panel").classList.add("reading-game");
+  const balloonSlots = [...app.querySelectorAll(".balloon")];
   const keys = [...app.querySelectorAll(".keys button")];
   const status = app.querySelector(".status");
   const slots = app.querySelector(".word");
@@ -30,8 +35,12 @@ export function ahorcado({ app, openGame }) {
     const won = [...word].every(letter => guessed.has(letter));
     slots.innerHTML = visible.map(letter => `<span aria-hidden="true">${letter || "&nbsp;"}</span>`).join("");
     slots.setAttribute("aria-label", visible.map(letter => letter || "letra oculta").join(", "));
-    balloons.textContent = `${"🎈".repeat(tries)} ${tries} intentos`;
-    balloons.setAttribute("aria-label", `${tries} intentos restantes`);
+    balloonSlots.forEach((balloon, index) => {
+      const lost = index >= tries;
+      balloon.dataset.lost = String(lost);
+      balloon.textContent = lost ? "−" : "🎈";
+    });
+    balloons.textContent = tries === 1 ? "Queda 1 globo" : `Quedan ${tries} globos`;
     status.textContent = won ? `¡Descubriste la palabra ${word}! 🎉`
       : tries === 0 ? `La palabra era ${word}. ¡Juguemos otra vez!` : message;
     keys.forEach(key => { key.disabled = won || tries === 0 || guessed.has(key.textContent); });
@@ -51,7 +60,7 @@ export function ahorcado({ app, openGame }) {
     guessed.add(letter);
     const correct = word.includes(letter);
     if (!correct) tries--;
-    render(correct ? `¡Bien! Hay ${letter}.` : `Prueba otra letra. La ${letter} se fue con un globo.`);
+    render(correct ? `¡Bien! Hay ${letter}.` : `No hay ${letter}. Queda${tries === 1 ? "" : "n"} ${tries} globo${tries === 1 ? "" : "s"}.`);
   }));
   app.querySelector("#again").onclick = reset;
   reset();
