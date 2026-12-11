@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Juega triqui, descubre palabras y reta al robot en piedra, papel o tijera.">
+<title>AnnieGames · Juegos para peques</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; min-height: 100vh; background: #fffaf1; color: #262044; font: 600 1rem/1.5 system-ui, sans-serif }
+header { max-width: 70rem; margin: auto; padding: 1.2rem clamp(1rem,5vw,3rem) }
+header a { display: inline-flex; gap: .55rem; align-items: center; min-height: 48px; color: inherit; text-decoration: none; font-size: 1.25rem; font-weight: 900 }
+.logo { background: #ffdd76; border-radius: .8rem; padding: .15rem .55rem; font-size: 1.5rem }
+main { max-width: 68rem; margin: auto; padding: 0 1rem 3rem }
+.hero { background: #e9dfff; border-radius: 2rem; text-align: center; padding: clamp(1.5rem,6vw,4rem) 1rem; margin-bottom: 1.5rem }
+.hero-icon { font-size: clamp(3rem,9vw,5rem); line-height: 1 }
+h1 { margin: .35rem 0 0; font-size: clamp(2.25rem,7vw,4.4rem); letter-spacing: -.05em; line-height: 1.05 }
+p { margin: .65rem 0 }
+.cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem }
+.card { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; color: inherit; text-decoration: none; border-radius: 1.5rem; padding: 1.3rem; border-bottom: 5px solid #26204430 }
+.card h2 { margin: .45rem 0 0; line-height: 1.12 }
+.card p { flex: 1 }
+.mint { background: #c9f2df }
+.peach { background: #ffdfcf }
+.blue { background: #d7eaff }
+.art { font-size: 2.65rem }
+.play, button { font: inherit; color: inherit; border: 0; border-radius: .85rem; min-height: 48px; padding: .55rem .95rem; background: #eee5ff; cursor: pointer }
+.play, .primary { background: #45268e; color: white; font-weight: 800 }
+a:hover .play, button:hover:not(:disabled) { filter: brightness(.94) }
+:focus-visible { outline: 3px solid #45268e; outline-offset: 4px }
+.panel { max-width: 42rem; margin: auto; padding: clamp(1rem,4vw,2rem); border-radius: 1.75rem; text-align: center; background: white; box-shadow: 0 10px 35px #2b184a13 }
+.panel h1 { font-size: clamp(2rem,6vw,3.4rem) }
+.actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 }
+.status { min-height: 3rem; font-size: 1.1rem; font-weight: 800; display: grid; place-items: center }
+.board { display: grid; grid-template-columns: repeat(3,1fr); max-width: 19rem; gap: .55rem; margin: 0 auto 1rem }
+.cell { aspect-ratio: 1; padding: 0; font-size: clamp(2.2rem,9vw,3.7rem); font-weight: 900; line-height: 1 }
+.cell.x { background: #d7eaff; color: #174780 }
+.cell.o { background: #ffdfcf; color: #962e46 }
+.cell.win { background: #c9f2df; box-shadow: inset 0 0 0 3px #207451 }
+button:disabled { cursor: default }
+.word { display: flex; justify-content: center; gap: .3rem; margin: .85rem 0 }
+.word span { width: clamp(1.15rem,7vw,2.5rem); border-bottom: 3px solid #7056a8; font-size: clamp(1.1rem,5vw,2rem) }
+.keys { display: grid; grid-template-columns: repeat(auto-fit,minmax(44px,1fr)); gap: .35rem; max-width: 33rem; margin: 0 auto 1rem }
+.keys button { min-height: 46px; padding: 0; font-weight: 800 }
+.keys button:disabled { background: #f4f1f8; color: #6b617d }
+.moves { display: grid; grid-template-columns: repeat(3,1fr); gap: .5rem }
+.moves button { padding: .5rem .15rem }
+.moves span { display: block; font-size: clamp(1.7rem,8vw,3.3rem) }
+.score { background: #fff1bf; padding: .75rem; border-radius: .85rem }
+@media (max-width: 640px) { .cards { grid-template-columns: 1fr } }
+</style>
+<script defer src="./games.js"></script>
+</head>
+<body>
+<header><a href="#inicio" aria-label="AnnieGames, inicio"><span class="logo" aria-hidden="true">★</span> AnnieGames</a></header>
+<main id="app">
+<section class="hero"><div class="hero-icon" aria-hidden="true">🌈</div><h1>¡Vamos a jugar!</h1><p>Escoge tu juego favorito.</p></section>
+<nav class="cards" aria-label="Juegos">
+<a class="card mint" href="#triqui"><span class="art" aria-hidden="true">❌ ⭕</span><h2>Triqui</h2><p>Haz una fila de tres.</p><span class="play" aria-hidden="true">Jugar →</span></a>
+<a class="card peach" href="#ahorcado"><span class="art" aria-hidden="true">🎈</span><h2>Ahorcado</h2><p>Descubre la palabra secreta.</p><span class="play" aria-hidden="true">Jugar →</span></a>
+<a class="card blue" href="#piedra"><span class="art" aria-hidden="true">✊ ✋ ✌️</span><h2>Piedra, papel o tijera</h2><p>Escoge una jugada y reta al robot.</p><span class="play" aria-hidden="true">Jugar →</span></a>
+</nav>
+<noscript>Activa JavaScript para abrir los juegos.</noscript>
+</main>
+</body>
+</html>
